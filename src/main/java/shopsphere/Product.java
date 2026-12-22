@@ -1,32 +1,40 @@
 package main.java.shopsphere;
 
+import java.math.BigDecimal;
+import java.util.Objects;
+
 public class Product {
-    private int productId;
+    private String productId;
     private String productName;
-    private double price;
+    private String category = "";
+    private BigDecimal unitPrice;
     private int availableQuantity;
 
-    public Product(int productId, String productName, double price, int availableQuantity) {
-        this.productId = productId;
-        this.productName = productName;
-        this.price = price;
+    public Product(String productId, String productName, BigDecimal unitPrice, int availableQuantity) {
+        this.productId = Objects.requireNonNull(productId);
+        this.productName = Objects.requireNonNull(productName);
+        this.category = Objects.requireNonNull(category);
+        this.unitPrice = Objects.requireNonNull(unitPrice);
+        if (unitPrice.signum() < 0 || availableQuantity < 0) {
+            throw new IllegalArgumentException("Invalid product values");
+        }
         this.availableQuantity = availableQuantity;
     }
 
-    public int getProductId() {
+    public String getProductId() {
         return productId;
     }
     public String getProductName() {
         return productName;
     }
-    public double getPrice() {
-        return price;
+    public BigDecimal getUnitPrice() {
+        return unitPrice;
     }
     public int getAvailableQuantity() {
         return availableQuantity;
     }
 
-    public void setProductId(int productId) {
+    public void setProductId(String productId) {
         this.productId = productId;
     }
 
@@ -34,11 +42,15 @@ public class Product {
         this.productName = productName;
     }
 
-    public void setPrice(double price) {
-        this.price = price;
+    public void setPrice(BigDecimal price) {
+        this.unitPrice = price;
     }
 
     public void setAvailableQuantity(int availableQuantity) {
         this.availableQuantity = availableQuantity;
+    }
+
+    public String getCategory() {
+        return category;
     }
 }

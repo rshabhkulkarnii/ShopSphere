@@ -1,17 +1,19 @@
 package main.java.shopsphere;
+ 
+import java.math.BigDecimal;
 
 public class OrderItem {
     private Product product;
     private int quantity;
-    private double unitPrice;
+    private BigDecimal unitPrice;
 
-    public OrderItem(Product product, int quantity, double unitPrice) {
+    public OrderItem(Product product, int quantity, BigDecimal unitPrice) {
         this.product = product;
         this.quantity = quantity;
         this.unitPrice = unitPrice;
     }
 
-    public double getPrice() {
+    public BigDecimal getPrice() {
         return unitPrice;
     }
 
@@ -31,7 +33,11 @@ public class OrderItem {
         this.quantity = quantity;
     }
 
-    public void setUnitPrice(double unitPrice) {
+    public void setUnitPrice(BigDecimal unitPrice) {
         this.unitPrice = unitPrice;
+    }
+
+    public BigDecimal getLineTotal() {
+        return unitPrice.multiply(BigDecimal.valueOf(quantity));
     }
 }

@@ -1,15 +1,16 @@
 package main.java.shopsphere;
 
 import java.util.List;
+import java.math.BigDecimal;
 
 public class Order {
-    private int orderId;
+    private String orderId;
     private Customer customer;
     private List<OrderItem> orderItems;
-    private double totalAmount;
-    private String status;
+    private BigDecimal totalAmount;
+    private OrderStatus status;
 
-    public Order(int orderId, Customer customer, List<OrderItem> orderItems, double totalAmount, String status) {
+    public Order(String orderId, Customer customer, List<OrderItem> orderItems, BigDecimal totalAmount, OrderStatus status) {
         this.orderId = orderId;
         this.customer = customer;
         this.orderItems = orderItems;
@@ -17,7 +18,7 @@ public class Order {
         this.status = status;
     }
 
-    public int getOrderId() {
+    public String getOrderId() {
         return orderId;
     }
 
@@ -29,15 +30,15 @@ public class Order {
         return orderItems;
     }
 
-    public double getTotalAmount() {
+    public BigDecimal getTotalAmount() {
         return totalAmount;
     }
 
-    public String getStatus() {
+    public OrderStatus getStatus() {
         return status;
     }
 
-    public void setOrderId(int orderId) {
+    public void setOrderId(String orderId) {
         this.orderId = orderId;
     }
 
@@ -49,7 +50,15 @@ public class Order {
         this.orderItems = orderItems;
     }
 
-    public void setTotalAmount(double totalAmount) {
+    public void setTotalAmount(BigDecimal totalAmount) {
         this.totalAmount = totalAmount;
+    }
+
+    public BigDecimal calculateTotalAmount() {
+        BigDecimal total = BigDecimal.ZERO;
+        for (OrderItem item : orderItems) {
+            total = total.add(item.getLineTotal());
+        }
+        return total;
     }
 }

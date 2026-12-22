@@ -1,5 +1,6 @@
 package main.java.shopsphere;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public class Main {
@@ -22,21 +23,18 @@ public class Main {
 
         Customer customer = new Customer(101, "Rushabh", "rushabh@example.com");
 
-        Product product1 = new Product(1, "Laptop", 1200.00, 10);
-        Product product2 = new Product(2, "Smartphone", 800.00, 20);
-        Product product3 = new Product(3, "Headphones", 150.00, 15);
+        Product product1 = new Product("1", "Laptop", BigDecimal.valueOf(1200.00), 10);
+        Product product2 = new Product("2", "Smartphone", BigDecimal.valueOf(800.00), 20);
+        Product product3 = new Product("3", "Headphones", BigDecimal.valueOf(150.00), 15);
 
-        Order order = new Order(1001, customer, List.of(
-                new OrderItem(product1, 1, product1.getPrice()),
-                new OrderItem(product2, 2, product2.getPrice()),
-                new OrderItem(product3, 1, product3.getPrice())
-        ), 0.0, "Pending");
+        Order order = new Order("1001", customer, List.of(
+                new OrderItem(product1, 1, product1.getUnitPrice()),
+                new OrderItem(product2, 2, product2.getUnitPrice()),
+                new OrderItem(product3, 1, product3.getUnitPrice())
+        ), BigDecimal.ZERO, OrderStatus.CREATED);
 
-        double totalAmount = order.getOrderItems().stream()
-                .mapToDouble(item -> item.getPrice() * item.getQuantity())
-                .sum();
 
-        order.setTotalAmount(totalAmount);
+        order.setTotalAmount(order.calculateTotalAmount());
 
         printOrderSummary(order);
     }
