@@ -1,4 +1,4 @@
-package main.java.shopsphere;
+package shopsphere;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -14,7 +14,7 @@ public class Main {
         System.out.println("Items:");
         for (OrderItem item : order.getOrderItems()) {
             System.out.println("- " + item.getProduct().getProductName() + " x" + item.getQuantity() +
-                    " @ Rs." + item.getPrice() + " each");
+                    " @ Rs." + item.getUnitPrice() + " each");
         }
         System.out.println("Total Amount: Rs." + order.getTotalAmount());
     }
@@ -23,19 +23,19 @@ public class Main {
 
         Customer customer = new Customer(101, "Rushabh", "rushabh@example.com");
 
-        Product product1 = new Product("1", "Laptop", BigDecimal.valueOf(1200.00), 10);
-        Product product2 = new Product("2", "Smartphone", BigDecimal.valueOf(800.00), 20);
-        Product product3 = new Product("3", "Headphones", BigDecimal.valueOf(150.00), 15);
+        Product product1 = new Product("1", "Laptop", "Electronics", new BigDecimal("1200.00"), 10);
 
-        Order order = new Order("1001", customer, List.of(
+        Product product2 = new Product("2", "Smartphone", "Electronics", new BigDecimal("800.00"), 20);
+
+        Product product3 = new Product("3", "Headphones", "Accessories", new BigDecimal("150.00"), 15);
+
+        Order order = new Order("1001", customer,
+        List.of(
                 new OrderItem(product1, 1, product1.getUnitPrice()),
                 new OrderItem(product2, 2, product2.getUnitPrice()),
                 new OrderItem(product3, 1, product3.getUnitPrice())
-        ), BigDecimal.ZERO, OrderStatus.CREATED);
-
-
-        order.setTotalAmount(order.calculateTotalAmount());
-
+        ),
+        OrderStatus.CREATED);
         printOrderSummary(order);
     }
 }

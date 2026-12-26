@@ -1,3 +1,4 @@
+target/
 *.class
-/build/
-/target/
+.idea/
+.vscode/

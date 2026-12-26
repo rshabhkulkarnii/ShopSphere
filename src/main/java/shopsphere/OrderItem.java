@@ -1,20 +1,28 @@
-package main.java.shopsphere;
- 
-import java.math.BigDecimal;
+package shopsphere;
 
-public class OrderItem {
-    private Product product;
-    private int quantity;
-    private BigDecimal unitPrice;
+import java.math.BigDecimal;
+import java.util.Objects;
+
+public final class OrderItem {
+
+    private final Product product;
+    private final int quantity;
+    private final BigDecimal unitPrice;
 
     public OrderItem(Product product, int quantity, BigDecimal unitPrice) {
-        this.product = product;
-        this.quantity = quantity;
-        this.unitPrice = unitPrice;
-    }
 
-    public BigDecimal getPrice() {
-        return unitPrice;
+        this.product = Objects.requireNonNull(product);
+        this.unitPrice = Objects.requireNonNull(unitPrice);
+
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Quantity must be positive");
+        }
+
+        if (unitPrice.signum() < 0) {
+            throw new IllegalArgumentException("Unit price cannot be negative");
+        }
+
+        this.quantity = quantity;
     }
 
     public Product getProduct() {
@@ -25,19 +33,12 @@ public class OrderItem {
         return quantity;
     }
 
-    public void setProduct(Product product) {
-        this.product = product;
-    }
-
-    public void setQuantity(int quantity) {
-        this.quantity = quantity;
-    }
-
-    public void setUnitPrice(BigDecimal unitPrice) {
-        this.unitPrice = unitPrice;
+    public BigDecimal getUnitPrice() {
+        return unitPrice;
     }
 
     public BigDecimal getLineTotal() {
-        return unitPrice.multiply(BigDecimal.valueOf(quantity));
+        return unitPrice.multiply(
+                BigDecimal.valueOf(quantity));
     }
 }

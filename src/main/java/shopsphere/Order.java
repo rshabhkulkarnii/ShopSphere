@@ -1,21 +1,20 @@
-package main.java.shopsphere;
+package shopsphere;
 
 import java.util.List;
+import java.util.Objects;
 import java.math.BigDecimal;
 
 public class Order {
-    private String orderId;
-    private Customer customer;
-    private List<OrderItem> orderItems;
-    private BigDecimal totalAmount;
+    private final String orderId;
+    private final Customer customer;
+    private final List<OrderItem> orderItems;
     private OrderStatus status;
 
-    public Order(String orderId, Customer customer, List<OrderItem> orderItems, BigDecimal totalAmount, OrderStatus status) {
-        this.orderId = orderId;
-        this.customer = customer;
-        this.orderItems = orderItems;
-        this.totalAmount = totalAmount;
-        this.status = status;
+    public Order(String orderId, Customer customer, List<OrderItem> orderItems, OrderStatus status) {
+        this.orderId = Objects.requireNonNull(orderId);
+        this.customer = Objects.requireNonNull(customer);
+        this.orderItems = List.copyOf(Objects.requireNonNull(orderItems));
+        this.status = Objects.requireNonNull(status);
     }
 
     public String getOrderId() {
@@ -31,31 +30,16 @@ public class Order {
     }
 
     public BigDecimal getTotalAmount() {
-        return totalAmount;
+        return calculateTotalAmount();
     }
 
     public OrderStatus getStatus() {
         return status;
     }
 
-    public void setOrderId(String orderId) {
-        this.orderId = orderId;
-    }
-
-    public void setCustomer(Customer customer) {
-        this.customer = customer;
-    }
-
-    public void setOrderItems(List<OrderItem> orderItems) {
-        this.orderItems = orderItems;
-    }
-
-    public void setTotalAmount(BigDecimal totalAmount) {
-        this.totalAmount = totalAmount;
-    }
-
     public BigDecimal calculateTotalAmount() {
         BigDecimal total = BigDecimal.ZERO;
+        
         for (OrderItem item : orderItems) {
             total = total.add(item.getLineTotal());
         }

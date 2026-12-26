@@ -1,4 +1,4 @@
-package main.java.shopsphere;
+package shopsphere;
 
 import java.util.List;
 import java.util.Locale;

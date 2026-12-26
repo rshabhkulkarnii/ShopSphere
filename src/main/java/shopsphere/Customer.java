@@ -1,4 +1,4 @@
-package main.java.shopsphere;
+package shopsphere;
 
 public class Customer {
     private int customerId;

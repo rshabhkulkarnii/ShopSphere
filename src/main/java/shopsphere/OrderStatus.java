@@ -1,4 +1,4 @@
-package main.java.shopsphere;
+package shopsphere;
 
 public enum OrderStatus {
     CREATED,
